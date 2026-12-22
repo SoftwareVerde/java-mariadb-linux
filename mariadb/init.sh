@@ -15,13 +15,10 @@ echo "Data Directory: ${datadir}"
 
 cd "${SCRIPT_DIR}"
 
-./base/scripts/mysql_install_db --auth-root-authentication-method=normal --skip-name-resolve --skip-name-resolve --basedir=${SCRIPT_DIR}/base --datadir=${datadir}
+# The packaged binaries link against the bundled libraries, which are not on the default loader path.
+LD_LIBRARY_PATH="${SCRIPT_DIR}/lib"
+export LD_LIBRARY_PATH
 
-# Linux
-# LD_LIBRARY_PATH="${SCRIPT_DIR}/lib"
-# export LD_LIBRARY_PATH
-
-# OSX
-# DYLD_LIBRARY_PATH="${SCRIPT_DIR}/lib";
-# export DYLD_LIBRARY_PATH
+# --no-defaults: ignore the host's option files, whose options may belong to a newer, unrelated server.
+./base/scripts/mysql_install_db --no-defaults --auth-root-authentication-method=normal --skip-name-resolve --basedir=${SCRIPT_DIR}/base --datadir=${datadir}
 
