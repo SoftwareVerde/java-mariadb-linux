@@ -31,7 +31,7 @@ sourceSets {
     }
 }
 
-task makeJar(type: Jar) {
+tasks.register('makeJar', Jar) {
     manifest {
         attributes  'Implementation-Title': 'Java MariaDb Binaries - Linux',
                     'Implementation-Version': archiveVersion
